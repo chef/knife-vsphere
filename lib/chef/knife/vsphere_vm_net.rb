@@ -34,30 +34,20 @@ class Chef::Knife::VsphereVmNet < Chef::Knife::BaseVsphereCommand
       fatal_exit("You must specify networking state up/down")
     end
 
-    if state == "up"
-      if_state = true
-    elsif state == "down"
-      if_state = false
+    unless %w{up down}.include?(state)
+      show_usage
+      fatal_exit("Networking state must be up or down")
     end
 
     vm = get_vm_by_name(vmname, get_config(:folder)) || fatal_exit("Could not find #{vmname}")
 
     vm.config.hardware.device.each.grep(RbVmomi::VIM::VirtualEthernetCard) do |a|
-      backing = a.backing
-      key = a.key
-
       puts "#{ui.color("Setting network adapter", :cyan)} :#{a.deviceInfo.label} on vlan :#{a.deviceInfo.summary} :#{state}"
 
-      conninfo = RbVmomi::VIM.VirtualDeviceConnectInfo(startConnected: true,
-                                                       allowGuestControl: true,
-                                                       connected: if_state)
-
-      ndevice = RbVmomi::VIM.VirtualE1000(key: key,
-                                          backing: backing,
-                                          connectable: conninfo)
+      a.connectable.connected = state == "up"
 
       device_spec = RbVmomi::VIM.VirtualDeviceConfigSpec(operation: :edit,
-                                                         device: ndevice)
+                                                         device: a)
 
       vmspec = RbVmomi::VIM.VirtualMachineConfigSpec(deviceChange: [device_spec])
 
