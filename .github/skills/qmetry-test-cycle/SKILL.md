@@ -80,14 +80,17 @@ steps as an implicit fix.
 ### 4. Resolve placeholders
 
 Commands come from QMetry test data. Resolve only these placeholders from the local
-e2e config or by asking the user:
+e2e config. Ask the user only for non-secret clarification; missing secrets must be
+populated privately in the ignored local configuration, never supplied in chat:
 
 - `{{vm-name-timestamp}}`: replace with one unique VM name per test case.
 - `{{connection-username}}`: ask for the SSH/WinRM guest username if it is not
   already available in local, ignored config.
-- `{{connection-password}}`: ask for the guest password if it is not already
-  available in local, ignored config. Treat it as secret: never echo it, include it
-  in logs, or save it to a tracked file.
+- `{{connection-password}}`: read the guest password from local, ignored config.
+  If absent, pause and ask the user to populate `connection-password` privately in
+  `test/e2e/config.yml`, then confirm readiness without sharing the value. Never
+  request the password in chat, echo it, include it in logs, or save it to a
+  tracked file.
 
 vCenter credentials are separate and must come from the active Knife configuration.
 Do not invent values for any other placeholders. The case's remaining command
@@ -141,15 +144,25 @@ approved that deletion.
 ### 7. Report results to QMetry
 
 After the live run finishes, start a new execution for each case in the specified
-cycle, report Pass/Fail/Not Executed, then update every executed test step with its
-masked command, exit code, and complete redacted stdout and stderr in the actual
-result. Do not submit a summary in place of the complete output. Verify the stored
+cycle. Require explicit confirmation that creation succeeded for that case before
+updating its case result, step results, comments, or actual results.
+
+If creation fails, times out, or has an uncertain outcome, do not perform any
+result updates for that case or its steps. The update tools resolve the latest
+existing execution by cycle/case keys and could overwrite a previous run. Retain
+the case's full redacted logs, report that its results were not synchronized, and
+continue only with independent cases. Do not blindly retry an uncertain start.
+
+Only for a confirmed newly created execution, report Pass/Fail/Not Executed and
+update every executed test step with its masked command, exit code, and complete
+redacted stdout and stderr in the actual result.
+Do not submit a summary in place of the complete output. Verify the stored
 result is complete; if QMetry cannot store it, retain the full redacted log locally
 and report the limitation. If the available tools cannot read back actual results,
 say that completeness could not be independently verified; an update acknowledgment
 alone is not read-back verification. Comments should explain what was checked and
 whether the expected result was met. If a QMetry call errors, report the error and
-continue with other updates.
+continue only with updates to confirmed newly created executions.
 
 Explicitly mark skipped steps Not Executed and explain why. Include observer errors,
 version mismatches, and any cleanup failures in the relevant execution comments.

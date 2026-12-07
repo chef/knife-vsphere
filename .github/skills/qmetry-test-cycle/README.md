@@ -76,6 +76,9 @@ git check-ignore test/e2e/config.yml test/e2e/results/probe.log
 
 Edit `test/e2e/config.yml` locally. Both this file and generated results are
 git-ignored. The template intentionally contains no working credentials.
+If the guest password is missing, populate it privately in that file and confirm
+readiness without sharing the value. Never paste passwords into the conversation;
+later command/output redaction cannot remove them from conversation history.
 
 | Key | Local value and meaning |
 | --- | --- |
@@ -145,7 +148,14 @@ Deletion without `--purge` can leave Chef Server node/client records.
 ## Results and cleanup
 
 Only after live execution finishes does the skill create a new execution for
-each selected case in the specified cycle. It reports the case and step results,
+each selected case in the specified cycle. Creation must be explicitly confirmed
+for a case before any of its case/step results, comments, or actual results are
+updated. If starting an execution fails, times out, or has an uncertain outcome,
+the skill retains the logs and does not update that case or its steps: updates
+resolve the latest existing execution and could otherwise overwrite a prior run.
+Only independent cases may continue, and uncertain starts are not blindly retried.
+
+For confirmed newly created executions, it reports the case and step results,
 including reasons for skipped steps, and puts the masked command, exit code,
 and **complete redacted stdout/stderr** in each executed step's actual result.
 Passwords, tokens, license identifiers, and private-key material must be masked
@@ -172,4 +182,5 @@ incomplete QMetry updates must be reported.
 | Guest authentication fails | Check the account and post-customization password in the guest console; do not print passwords in diagnostics. |
 | Requested Chef version is not used | Inspect the actual client version banner and any "existing installation" message. Correct the test source or procedure with explicit approval rather than reporting a false Pass. |
 | vCenter connectivity is lost mid-run | Stop unsafe follow-on work, retain logs, and report any VM whose cleanup cannot be verified. Do not retry creation or deletion blindly. |
+| Starting a QMetry execution fails or is uncertain | Do not update that case or its steps, because the latest existing execution may belong to a prior run. Retain the logs and report that synchronization is blocked. |
 | QMetry update fails or output cannot be verified | Keep the complete redacted local log and report the failed or unverified update explicitly. |
