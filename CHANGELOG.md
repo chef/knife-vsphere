@@ -1,16 +1,17 @@
 # knife-vsphere changelog
 
-<!-- latest_release 5.2.3 -->
-## [v5.2.3](https://github.com/chef/knife-vsphere/tree/v5.2.3) (2026-11-11)
+<!-- latest_release 5.2.4 -->
+## [v5.2.4](https://github.com/chef/knife-vsphere/tree/v5.2.4) (2026-12-07)
 
 #### Merged Pull Requests
-- CHEF-32145 - Add Ruby 3.4 to Expeditor verify pipeline [#544](https://github.com/chef/knife-vsphere/pull/544) ([sanjain-progress](https://github.com/sanjain-progress))
+- CHEF-27666 / CHEF-38507 Update and standardize copyright notices to Progress Software Corporation - copyright_update [#542](https://github.com/chef/knife-vsphere/pull/542) ([clintoncwolfe](https://github.com/clintoncwolfe))
 <!-- latest_release -->
 
 <!-- release_rollup since=5.2.0 -->
 ### Changes not yet released to rubygems.org
 
 #### Merged Pull Requests
+- CHEF-27666 / CHEF-38507 Update and standardize copyright notices to Progress Software Corporation - copyright_update [#542](https://github.com/chef/knife-vsphere/pull/542) ([clintoncwolfe](https://github.com/clintoncwolfe)) <!-- 5.2.4 -->
 - CHEF-32145 - Add Ruby 3.4 to Expeditor verify pipeline [#544](https://github.com/chef/knife-vsphere/pull/544) ([sanjain-progress](https://github.com/sanjain-progress)) <!-- 5.2.3 -->
 - CHEF-32145 - Add Ruby 3.4 to Expeditor verify pipeline [#543](https://github.com/chef/knife-vsphere/pull/543) ([sanjain-progress](https://github.com/sanjain-progress)) <!-- 5.2.2 -->
 - CHEF-28563 - Create SECURITY.md file with standard template [#541](https://github.com/chef/knife-vsphere/pull/541) ([cgunasree08](https://github.com/cgunasree08)) <!-- 5.2.1 -->
