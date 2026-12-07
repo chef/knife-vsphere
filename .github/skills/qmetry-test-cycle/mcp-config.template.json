@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "qtm4j": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "@smartbear/mcp@latest"
+      ],
+      "env": {
+        "QTM4J_API_KEY": "<your QTM4J API key>",
+        "QTM4J_BASE_URL": "https://qtmcloud.qmetry.com"
+      },
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
