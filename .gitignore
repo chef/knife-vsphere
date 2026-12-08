@@ -18,3 +18,5 @@ doc/
 .ruby-version
 .yardoc/
 .chef/
+test/e2e/config.yml
+test/e2e/results/

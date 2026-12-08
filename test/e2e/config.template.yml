@@ -1,0 +1,6 @@
+# knife-vsphere e2e values. Commands are read from QMetry test data.
+# Copy to config.yml and edit locally; never commit guest credentials.
+# The VM-name value supplies a prefix; each case must use a unique target name.
+vm-name-timestamp: "{{vm-name-timestamp}}"
+connection-username: "{{connection-username}}"
+connection-password: "{{connection-password}}"
